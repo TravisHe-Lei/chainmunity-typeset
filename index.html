@@ -1504,6 +1504,7 @@ __p+='`),Le}),ce+=`';
     .replaceAll("'", "&#039;");
 
   const normalizeText = (value = "") => String(value).replace(/\s+/g, " ").trim();
+  const DEFAULT_PREFACE = app.getState().preface || "本篇翻译来自读者群投稿，本社群现接收来自群内作者的投稿，并由各参与投稿者共同进行审稿及其他相关活动，欢迎有意者加入，读者群二维码可私信公众号后台获得。";
   const headingText = (value = "") => normalizeText(value).replace(/[：:]$/, "");
   const isHeading = (node) => /^(H1|H2|H3)$/.test(node?.tagName || "");
   const hasMedia = (node) => Boolean(node?.querySelector?.("img"));
@@ -1613,7 +1614,7 @@ __p+='`),Le}),ce+=`';
       originalSource: options.metadata?.originalSource || baseState.originalSource || "",
       originalDoi: options.metadata?.originalDoi || baseState.originalDoi || "",
       contributors: Array.isArray(options.metadata?.contributors) ? options.metadata.contributors : [],
-      preface: options.metadata?.preface || "",
+      preface: options.metadata?.preface || baseState.preface || DEFAULT_PREFACE,
       referencesText: "",
       showReferences: false,
       sourceFile: options.sourceFile || baseState.sourceFile || "",
@@ -1715,7 +1716,7 @@ __p+='`),Le}),ce+=`';
     report.captions = root.querySelectorAll('[data-type="caption"]').length;
 
     if (!state.preface) {
-      state.preface = baseState.preface || "";
+      state.preface = baseState.preface || DEFAULT_PREFACE;
       report.warnings.push("未识别到独立前言，保留当前编者按内容");
     }
     if (!state.contributors.length) {
@@ -1865,7 +1866,7 @@ __p+='`),Le}),ce+=`';
       originalSource: "",
       originalDoi: "",
       contributors: [],
-      preface: "",
+      preface: DEFAULT_PREFACE,
       referencesText: "",
       showReferences: false,
       bodyHtml: html,
