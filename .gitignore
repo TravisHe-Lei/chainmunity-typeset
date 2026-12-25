@@ -1,0 +1,17 @@
+# ---- 本机工具数据 ----
+.workbuddy/
+
+# ---- 临时文件 / 过程截图 ----
+work/_*
+work/shots/
+work/cut/
+work/*.png
+*.tmp
+*.log
+
+# ---- 可重建的中间素材 / 本地字体 ----
+work/assets_1x/
+work/fonts/
+
+# ---- 设计画布本地状态 ----
+*.miora
